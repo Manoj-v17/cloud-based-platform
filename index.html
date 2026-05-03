@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuizCloud | Premium Online Quiz Platform</title>
+    <meta name="description" content="A high-performance, cloud-integrated quiz platform with real-time leaderboards and dynamic categories.">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Home View -->
+        <div id="home-view" class="view active glass-card">
+            <h1 class="glitch-text">QuizCloud</h1>
+            <p class="subtitle">> INITIALIZING_SECURE_CONNECTION...</p>
+            
+            <div class="category-grid">
+                <button class="cat-btn active" data-id="9">General Knowledge</button>
+                <button class="cat-btn" data-id="18">Science: Computers</button>
+                <button class="cat-btn" data-id="21">Sports</button>
+                <button class="cat-btn" data-id="23">History</button>
+            </div>
+
+            <div style="display: flex; gap: 1rem;">
+                <button id="start-btn" class="btn btn-primary" style="flex: 1;">Start Challenge</button>
+                <button id="show-leaderboard-btn" class="btn btn-secondary">Leaderboard</button>
+            </div>
+        </div>
+
+        <!-- Quiz View -->
+        <div id="quiz-view" class="view glass-card">
+            <div class="quiz-header">
+                <div class="timer" id="timer">15</div>
+                <div class="score-pill">Score: <span id="current-score">0</span></div>
+            </div>
+            <div class="progress-bar-container">
+                <div class="progress-bar" id="progress-bar"></div>
+            </div>
+            <h2 id="question-text" style="margin-bottom: 1.5rem; line-height: 1.4; color: var(--neon-cyan);">> FETCHING_DATA_STREAM...</h2>
+            <div class="quiz-options" id="options-container">
+                <!-- Options injected here -->
+            </div>
+        </div>
+
+        <!-- Result View -->
+        <div id="result-view" class="view glass-card" style="text-align: center;">
+            <h1 id="result-title" class="glitch-text">TERMINATED</h1>
+            <p class="subtitle" id="result-subtitle">> UPLOADING_DATA_TO_CLOUD...</p>
+            
+            <div style="font-size: 5rem; font-weight: 900; margin: 2rem 0; color: var(--neon-cyan); font-family: 'Orbitron'; text-shadow: 0 0 20px var(--neon-cyan);">
+                <span id="final-score">0</span><span style="font-size: 1.5rem; color: var(--neon-magenta);">/10</span>
+            </div>
+
+            <div id="leaderboard-submission" style="margin-bottom: 2rem;">
+                <input type="text" id="username-input" placeholder="Enter your name" style="padding: 0.8rem; border-radius: 8px; border: 1px solid var(--glass-border); background: rgba(255,255,255,0.05); color: white; width: 100%; margin-bottom: 1rem; text-align: center;">
+                <button id="submit-score-btn" class="btn btn-primary" style="width: 100%;">Post to Cloud Leaderboard</button>
+            </div>
+
+            <button id="restart-btn" class="btn btn-secondary" style="width: 100%;">Try Again</button>
+        </div>
+
+        <!-- Leaderboard View -->
+        <div id="leaderboard-view" class="view glass-card">
+            <h1 class="glitch-text">GLOBAL_LOGS</h1>
+            <p class="subtitle">> DECRYPTING_RANKINGS...</p>
+            
+            <div class="leaderboard-list" id="leaderboard-list">
+                <!-- Leaderboard items injected here -->
+                <div class="leaderboard-item">
+                    <span style="color: var(--text-dim);">Loading global rankings...</span>
+                </div>
+            </div>
+
+            <button id="back-home-btn" class="btn btn-secondary" style="width: 100%; margin-top: 2rem;">Back to Home</button>
+        </div>
+    </div>
+
+    <!-- Firebase SDKs -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+        import { getFirestore, collection, addDoc, getDocs, query, orderBy, limit } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+        import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+
+        // Global Firebase refs
+        window.firebaseRefs = { initializeApp, getFirestore, collection, addDoc, getDocs, query, orderBy, limit, getAuth, signInAnonymously };
+    </script>
+
+    <!-- App Scripts -->
+    <script src="js/config.js"></script>
+    <script src="js/cloud.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+# Configuration files with sensitive keys
+js/config.js
+
+# Local environment files
+.env
+.env.local
+
+# OS files
+.DS_Store
+Thumbs.db
