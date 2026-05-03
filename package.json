@@ -1,0 +1,18 @@
+{
+  "name": "cyberpunk-quiz-cloud",
+  "version": "1.0.0",
+  "description": "A premium cloud-based quiz platform with cyberpunk aesthetics.",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx serve ."
+  },
+  "keywords": [
+    "cloud",
+    "quiz",
+    "cyberpunk",
+    "aws",
+    "firebase"
+  ],
+  "author": "Antigravity",
+  "license": "MIT"
+}
